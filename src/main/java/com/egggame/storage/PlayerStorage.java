@@ -20,7 +20,15 @@ import java.util.Map;
  * Хранилище игроков в формате JSON.
  */
 public class PlayerStorage {
+<<<<<<< HEAD
     private final String storageFile;
+=======
+
+    /** Путь к файлу хранилища (ИЗМЕНЕНО на storageData) */
+    private static final String STORAGE_FILE = "storageData/players.json";
+
+    /** Gson с кастомным адаптером для LocalDateTime */
+>>>>>>> origin/main
     private final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
@@ -46,16 +54,26 @@ public class PlayerStorage {
             Map<Long, Player> loaded = gson.fromJson(reader, type);
             if (loaded != null) players.putAll(loaded);
         } catch (IOException | JsonSyntaxException e) {
+<<<<<<< HEAD
             System.err.println("⚠️ Ошибка загрузки игроков: " + e.getMessage());
+=======
+            System.err.println("⚠️ Ошибка загрузки игроков (файл повреждён или пуст, начинаем с чистого листа): " + e.getMessage());
+>>>>>>> origin/main
         }
     }
 
     public void save() {
         try {
+<<<<<<< HEAD
             Path path = Path.of(storageFile);
             if (path.getParent() != null) Files.createDirectories(path.getParent());
 
             try (Writer writer = Files.newBufferedWriter(path)) {
+=======
+            // ИЗМЕНЕНО: Создаем папку storageData
+            Files.createDirectories(Path.of("storageData"));
+            try (Writer writer = Files.newBufferedWriter(Path.of(STORAGE_FILE))) {
+>>>>>>> origin/main
                 gson.toJson(players, writer);
             }
         } catch (IOException e) {

@@ -23,7 +23,15 @@ import java.util.stream.Collectors;
  * Хранилище питомцев в формате JSON.
  */
 public class PetStorage {
+<<<<<<< HEAD
     private final String storageFile;
+=======
+
+    /** Путь к файлу хранилища (ИЗМЕНЕНО на storageData) */
+    private static final String STORAGE_FILE = "storageData/pets.json";
+
+    /** Gson с кастомным адаптером для LocalDateTime */
+>>>>>>> origin/main
     private final Gson gson = new GsonBuilder()
             .setPrettyPrinting()
             .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
@@ -53,16 +61,26 @@ public class PetStorage {
                 nextId = loaded.size() + 1;
             }
         } catch (IOException | JsonSyntaxException e) {
+<<<<<<< HEAD
             System.err.println("⚠️ Ошибка загрузки питомцев: " + e.getMessage());
+=======
+            System.err.println("⚠️ Ошибка загрузки питомцев (файл повреждён или пуст, начинаем с чистого листа): " + e.getMessage());
+>>>>>>> origin/main
         }
     }
 
     public void save() {
         try {
+<<<<<<< HEAD
             Path path = Path.of(storageFile);
             if (path.getParent() != null) Files.createDirectories(path.getParent());
 
             try (Writer writer = Files.newBufferedWriter(path)) {
+=======
+            // ИЗМЕНЕНО: Создаем папку storageData
+            Files.createDirectories(Path.of("storageData"));
+            try (Writer writer = Files.newBufferedWriter(Path.of(STORAGE_FILE))) {
+>>>>>>> origin/main
                 gson.toJson(pets, writer);
             }
         } catch (IOException e) {
@@ -70,9 +88,23 @@ public class PetStorage {
         }
     }
 
+<<<<<<< HEAD
     public Pet createPet(long ownerId, Species species, String name, List<String> traits) {
         String id = species.getId() + "_" + nextId++;
         Pet pet = new Pet(id, ownerId, species, name, LocalDateTime.now(), traits);
+=======
+    /**
+     * Создаёт нового питомца и сохраняет его в хранилище.
+     *
+     * @param ownerId   Telegram ID владельца
+     * @param speciesId ID вида питомца
+     * @param traits    Список врожденных черт
+     * @return созданный питомец
+     */
+    public Pet createPet(long ownerId, String speciesId, List<String> traits) {
+        String id = speciesId + "_" + nextId++;
+        Pet pet = new Pet(id, ownerId, speciesId, 1, LocalDateTime.now(), traits);
+>>>>>>> origin/main
         pets.put(id, pet);
         save();
         return pet;

@@ -10,5 +10,12 @@ target/
 # Игнорируем реальный конфиг
 src/main/resources/bot.properties
 
+<<<<<<< HEAD
 # Разрешаем тестовый конфиг
 !src/test/resources/bot.properties
+=======
+/storageData/
+
+# Логи
+*.log
+>>>>>>> origin/main

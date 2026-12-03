@@ -40,6 +40,7 @@ public class Main {
             PetService petService = new PetService(speciesData, petStorage, gameConfig);
             IncubatorService incubatorService = new IncubatorService(gameConfig, petService);
 
+<<<<<<< HEAD
             CombatService combatService = new CombatService(petService);
             ArenaService arenaService = new ArenaService(petService, gameConfig);
 
@@ -53,6 +54,11 @@ public class Main {
                     new PetsCommand(petService), new PetCommand(petService), new FeedCommand(petService, playerService),
                     new PatCommand(petService, gameConfig), new RenameCommand(petService),
                     new FightCommand(petService, combatService), new ArenaCommand(petService, arenaService)
+=======
+            // ОБНОВЛЕНО: Добавили config в конструктор
+            CommandHandler commandHandler = new CommandHandler(
+                    playerService, eggService, incubatorService, petService, speciesData, config
+>>>>>>> origin/main
             );
 
             CommandHandler commandHandler = new CommandHandler(playerService, commands);

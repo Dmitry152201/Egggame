@@ -4,10 +4,15 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
 import java.util.List;
+<<<<<<< HEAD
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+=======
+import static org.junit.jupiter.api.Assertions.*;
+>>>>>>> origin/main
 
 class PetTest {
+<<<<<<< HEAD
     @Test
     void pet_creation_correct() {
         // 11 параметров для Species
@@ -39,5 +44,20 @@ class PetTest {
         assertEquals(40, pet.getMaxHp()); // 30 + 10
         assertEquals(10, pet.getAttack()); // 5 + 5
         assertEquals(3, pet.getDefense()); // 1 + 2
+=======
+
+    /**
+     * Проверяет корректную инициализацию и защиту границ статов (0-100).
+     */
+    @Test
+    void testPet_setStats_cannotExceedBounds() {
+        Pet pet = new Pet("mouse_1", 123456789L, "mouse", 1, LocalDateTime.now(), List.of("Соня"));
+
+        pet.setSatiety(150);
+        assertEquals(100, pet.getSatiety()); // Обрезка до 100
+
+        pet.setHappiness(-20);
+        assertEquals(0, pet.getHappiness()); // Обрезка до 0
+>>>>>>> origin/main
     }
 }
