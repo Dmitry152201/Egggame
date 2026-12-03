@@ -1,21 +1,21 @@
 package com.egggame.model;
 
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-
+/**
+ * Тесты модели вида питомца.
+ */
 class SpeciesTest {
+
     @Test
     void species_creation_correct() {
-        Species species = new Species(
-                "mouse", "Сырный Мышонок", Rarity.COMMON, "Обожает сыр.", "pets/mouse.jpg",
-                List.of("Любит сыр"), 30, 5, 1, null, null
-        );
+        Species species = new Species("mouse", "Сырный Мышонок", Rarity.COMMON, "Обожает сыр.", "pets/mouse.jpg");
+
         assertEquals("mouse", species.getId());
-        assertEquals(30, species.getBaseHp());
-        assertFalse(species.hasPassive());
+        assertEquals("Сырный Мышонок", species.getName());
+        assertEquals(Rarity.COMMON, species.getRarity());
+        assertEquals("Обожает сыр.", species.getDescription());
+        assertEquals("pets/mouse.jpg", species.getImagePath());
     }
 }

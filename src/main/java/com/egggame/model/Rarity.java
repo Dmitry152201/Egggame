@@ -7,37 +7,23 @@ package com.egggame.model;
  */
 public enum Rarity {
 
-    /**
-     * Обычный питомец, самый частый дроп
-     */
-    COMMON("⚪ Обычный", 60, 10),
+    /** Обычный питомец, самый частый дроп */
+    COMMON("⚪ Обычный", 60),
 
-    /**
-     * Редкий питомец
-     */
-    RARE("🔵 Редкий", 25, 30),
+    /** Редкий питомец */
+    RARE("🔵 Редкий", 25),
 
-    /**
-     * Эпический питомец
-     */
-    EPIC("🟣 Эпический", 10, 100),
+    /** Эпический питомец */
+    EPIC("🟣 Эпический", 10),
 
-    /**
-     * Легендарный питомец, самый редкий дроп
-     */
-    LEGENDARY("🟡 Легендарный", 5, 300);
+    /** Легендарный питомец, самый редкий дроп */
+    LEGENDARY("🟡 Легендарный", 5);
 
-    /**
-     * Отображаемое имя редкости для игрока
-     */
+    /** Отображаемое имя редкости для игрока */
     private final String displayName;
 
-    /**
-     * Базовый шанс выпадения в процентах
-     */
+    /** Базовый шанс выпадения в процентах */
     private final int dropChancePercent;
-
-    private final int baseSellPrice;
 
     /**
      * Создаёт уровень редкости.
@@ -45,10 +31,9 @@ public enum Rarity {
      * @param displayName       имя редкости для игрока
      * @param dropChancePercent базовый шанс выпадения в процентах
      */
-    Rarity(String displayName, int dropChancePercent, int baseSellPrice) {
+    Rarity(String displayName, int dropChancePercent) {
         this.displayName = displayName;
         this.dropChancePercent = dropChancePercent;
-        this.baseSellPrice = baseSellPrice;
     }
 
     /**
@@ -68,6 +53,4 @@ public enum Rarity {
     public int getDropChancePercent() {
         return dropChancePercent;
     }
-
-    public int getBaseSellPrice() { return baseSellPrice; }
 }

@@ -1,28 +1,63 @@
 package com.egggame.command;
 
 import com.egggame.model.Species;
-import org.telegram.telegrambots.meta.api.objects.replykeyboard.ReplyKeyboard;
 
 /**
- * Результат обработки команды.
+ * Результат обработки команды: текст и (опционально) фото питомца.
  */
-public record CommandResponse(String text, Species species, ReplyKeyboard keyboard, boolean pin) {
+public class CommandResponse {
 
-    // Конструктор для ответов без клавиатуры и без закрепления
+    /** Текст сообщения для игрока */
+    private final String text;
+
+    /** Вид питомца для отправки фото (null, если фото не нужно) */
+    private final Species species;
+
+    /**
+     * Создаёт текстовый ответ без фото.
+     *
+     * @param text текст сообщения
+     */
+    public CommandResponse(String text) {
+        this.text = text;
+        this.species = null;
+    }
+
+    /**
+     * Создаёт ответ с фото питомца.
+     *
+     * @param text    текст подписи к фото
+     * @param species вид питомца для отправки картинки
+     */
     public CommandResponse(String text, Species species) {
-        this(text, species, null, false);
+        this.text = text;
+        this.species = species;
     }
 
-    // Конструктор для ответов с клавиатурой, но без закрепления
-    public CommandResponse(String text, Species species, ReplyKeyboard keyboard) {
-        this(text, species, keyboard, false);
+    /**
+     * Возвращает текст сообщения.
+     *
+     * @return текст для игрока
+     */
+    public String getText() {
+        return text;
     }
 
+    /**
+     * Возвращает вид питомца для отправки фото.
+     *
+     * @return вид питомца или null, если фото не нужно
+     */
+    public Species getSpecies() {
+        return species;
+    }
+
+    /**
+     * Проверяет, нужно ли отправлять фото.
+     *
+     * @return true, если есть вид питомца для отправки
+     */
     public boolean hasPhoto() {
         return species != null;
-    }
-
-    public boolean hasKeyboard() {
-        return keyboard != null;
     }
 }
