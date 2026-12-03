@@ -74,7 +74,8 @@ public class Bot extends TelegramLongPollingBot {
                 sendTextMessage(chatId, new CommandResponse(text, null, KeyboardFactory.petActions(petId, true)));
                 return;
             }
-
+            else if (callData.equals("shop_buy_egg")) commandText = "/buy egg";
+            else if (callData.startsWith("sell_")) commandText = "/sell " + callData.substring(5);
             if (!commandText.isEmpty()) {
                 CommandResponse response = commandHandler.handleCommand(chatId, commandText, username);
                 sendResponse(chatId, response);

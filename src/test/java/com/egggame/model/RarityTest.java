@@ -32,4 +32,12 @@ class RarityTest {
         assertEquals(10, Rarity.EPIC.getDropChancePercent());
         assertEquals(5, Rarity.LEGENDARY.getDropChancePercent());
     }
+
+    @Test
+    void rarity_baseSellPrice_correct() {
+        assertEquals(10, Rarity.COMMON.getBaseSellPrice());
+        assertEquals(30, Rarity.RARE.getBaseSellPrice());
+        assertEquals(100, Rarity.EPIC.getBaseSellPrice());
+        assertEquals(300, Rarity.LEGENDARY.getBaseSellPrice());
+    }
 }

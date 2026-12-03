@@ -33,6 +33,10 @@ public class ProfileCommand implements Command {
             }
             avgHappy = total / pets.size();
         }
-        return new CommandResponse("👤 Профиль: " + player.getUsername() + "\n🥚 Яиц: " + player.getEggs() + "\n🐾 Питомцев: " + pets.size() + "\n😊 Среднее счастье: " + avgHappy + "/100", null);
+        return new CommandResponse("👤 Профиль: " + player.getUsername() +
+                "\n💰 Монет: " + player.getCoins() +
+                "\n🥚 Яиц: " + player.getEggs() +
+                "\n🐾 Питомцев: " + pets.size() +
+                "\n😊 Среднее счастье: " + avgHappy + "/100", null);
     }
 }

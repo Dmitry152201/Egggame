@@ -11,12 +11,17 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 <<<<<<< HEAD
 import java.nio.file.Path;
+<<<<<<< HEAD
 =======
 import java.time.LocalDateTime;
 >>>>>>> origin/main
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+=======
+
+import static org.junit.jupiter.api.Assertions.*;
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
 
 class IncubatorServiceTest {
     private IncubatorService incubatorService;
@@ -95,5 +100,35 @@ class IncubatorServiceTest {
         assertNotNull(result.getSpecies());
         assertTrue(player.isIncubatorEmpty()); // Инкубатор очистился
 >>>>>>> origin/main
+    }
+
+    @Test
+    void hatch_tooEarly_fails() {
+        player.addEgg();
+        incubatorService.putEgg(player);
+
+        // Принудительно ставим время вылупления в будущее
+        player.setHatchReadyAt(java.time.LocalDateTime.now().plusHours(1));
+
+        IncubatorService.IncubatorResult result = incubatorService.hatch(player);
+
+        assertFalse(result.success());
+        assertTrue(result.message().contains("ещё не вылупилось"));
+    }
+
+    @Test
+    void hatch_whenReady_successAndCreatesPet() {
+        player.addEgg();
+        incubatorService.putEgg(player);
+
+        // Принудительно делаем так, чтобы время уже прошло
+        player.setHatchReadyAt(java.time.LocalDateTime.now().minusSeconds(1));
+
+        IncubatorService.IncubatorResult result = incubatorService.hatch(player);
+
+        assertTrue(result.success());
+        assertNotNull(result.pet());
+        assertTrue(player.isIncubatorEmpty());
+        assertEquals(1, player.getPetIds().size());
     }
 }

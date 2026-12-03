@@ -53,7 +53,13 @@ public class KeyboardFactory {
         listBtn.setCallbackData("list_pets");
         row3.add(listBtn);
 
-        markup.setKeyboard(List.of(row1, row2, row3));
+        List<InlineKeyboardButton> row4 = new ArrayList<>();
+        InlineKeyboardButton sellBtn = new InlineKeyboardButton();
+        sellBtn.setText("💸 Продать");
+        sellBtn.setCallbackData("sell_" + petId);
+        row4.add(sellBtn);
+
+        markup.setKeyboard(List.of(row1, row2, row3, row4));
         return markup;
     }
 
@@ -94,6 +100,17 @@ public class KeyboardFactory {
         hatchBtn.setText("🐣 Забрать питомца");
         hatchBtn.setCallbackData("hatch_ready");
         markup.setKeyboard(List.of(List.of(hatchBtn)));
+        return markup;
+    }
+
+    public static InlineKeyboardMarkup shopMenu() {
+        InlineKeyboardMarkup markup = new InlineKeyboardMarkup();
+
+        InlineKeyboardButton buyEggBtn = new InlineKeyboardButton();
+        buyEggBtn.setText("🥚 Купить яйцо (20 монет)");
+        buyEggBtn.setCallbackData("shop_buy_egg");
+
+        markup.setKeyboard(List.of(List.of(buyEggBtn)));
         return markup;
     }
 }

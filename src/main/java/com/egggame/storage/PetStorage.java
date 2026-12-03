@@ -129,4 +129,12 @@ public class PetStorage {
         pets.put(pet.getId(), pet);
         save();
     }
+<<<<<<< HEAD
+=======
+
+    public void deletePet(String petId) {
+        pets.remove(petId);
+        save();
+    }
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
 }

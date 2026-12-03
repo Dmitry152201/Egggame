@@ -22,9 +22,12 @@ import java.io.IOException;
 <<<<<<< HEAD
 import java.nio.file.Path;
 import java.util.List;
+<<<<<<< HEAD
 =======
 import java.time.LocalDateTime;
 >>>>>>> origin/main
+=======
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -62,12 +65,19 @@ class CommandHandlerTest {
         ArenaService arenaService = new ArenaService(petService, config);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+        // Обновленный список команд (добавлены новые и обновлен FightCommand)
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
         List<Command> commands = List.of(
                 new StartCommand(playerService),
                 new HelpCommand(),
                 new DailyCommand(eggService, playerService),
-                new FightCommand(petService, combatService),
-                new ArenaCommand(petService, arenaService)
+                new FightCommand(petService, combatService, playerService),
+                new ArenaCommand(petService, arenaService),
+                new ShopCommand(),
+                new BuyCommand(playerService),
+                new SellCommand(petService, playerService)
         );
         commandHandler = new CommandHandler(playerService, commands);
     }
@@ -75,14 +85,12 @@ class CommandHandlerTest {
     @Test
     void handleCommand_start_routedCorrectly() {
         CommandResponse response = commandHandler.handleCommand(111L, "/start", "User");
-        // Проверяем, что команда /start отработала и вернула правильный текст
         assertTrue(response.text().contains("EGGGAME"));
     }
 
     @Test
     void handleCommand_help_routedCorrectly() {
         CommandResponse response = commandHandler.handleCommand(111L, "/help", "User");
-        // Проверяем, что /help вернул справочник команд
         assertTrue(response.text().contains("СПРАВОЧНИК КОМАНД"));
 =======
         commandHandler = new CommandHandler(playerService, eggService, incubatorService, petService, speciesData, config);
@@ -145,5 +153,11 @@ class CommandHandlerTest {
 
         assertTrue(response.getText().startsWith("⏳ Питомец еще не готов к ласке."));
 >>>>>>> origin/main
+    }
+
+    @Test
+    void handleCommand_shop_routedCorrectly() {
+        CommandResponse response = commandHandler.handleCommand(111L, "/shop", "User");
+        assertTrue(response.text().contains("Добро пожаловать в магазин"));
     }
 }

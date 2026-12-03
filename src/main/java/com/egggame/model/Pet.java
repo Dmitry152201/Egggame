@@ -30,9 +30,12 @@ public class Pet {
     private int currentHp;
     private int attack;
     private int defense;
+<<<<<<< HEAD
 
 <<<<<<< HEAD
     // НОВОЕ ПОЛЕ
+=======
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
     private LocalDateTime arenaEndTime;
     private int arenaHours; // Сколько часов было запрошено
 
@@ -203,6 +206,7 @@ public class Pet {
     public void setArenaHours(int arenaHours) {
         this.arenaHours = arenaHours;
     }
+<<<<<<< HEAD
 =======
         this.traits = traits != null ? new ArrayList<>(traits) : new ArrayList<>();
 
@@ -241,4 +245,6 @@ public class Pet {
     public LocalDateTime getLastUpdatedAt() { return lastUpdatedAt; }
     public void setLastUpdatedAt(LocalDateTime lastUpdatedAt) { this.lastUpdatedAt = lastUpdatedAt; }
 >>>>>>> origin/main
+=======
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
 }

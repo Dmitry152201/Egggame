@@ -158,6 +158,7 @@ public class PetService {
         if (effectiveHours > 0) {
             pet.setSatiety(pet.getSatiety() - (int) (effectiveHours * 5));
             if (pet.getSatiety() <= 0) pet.setHappiness(pet.getHappiness() - (int) (effectiveHours * 2));
+<<<<<<< HEAD
             pet.setLastUpdatedAt(now);
             petStorage.savePet(pet);
         }
@@ -225,11 +226,14 @@ public class PetService {
                 pet.setHappiness(pet.getHappiness() - (int)(hoursPassed * 2));
             }
 
+=======
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
             pet.setLastUpdatedAt(now);
             petStorage.savePet(pet);
         }
     }
 
+<<<<<<< HEAD
     public void savePet(Pet pet) { petStorage.savePet(pet); }
     public Pet getPet(String petId) { return petStorage.getPet(petId); }
     public List<Pet> getPlayerPets(Player player) { return petStorage.getPetsByOwner(player.getTelegramId()); }
@@ -239,4 +243,27 @@ public class PetService {
         return underscoreIndex > 0 ? petId.substring(0, underscoreIndex) : petId;
 >>>>>>> origin/main
     }
+=======
+    public void savePet(Pet pet) {
+        petStorage.savePet(pet);
+    }
+
+    public Pet getPet(String petId) {
+        return petStorage.getPet(petId);
+    }
+
+    public List<Pet> getPlayerPets(Player player) {
+        return petStorage.getPetsByOwner(player.getTelegramId());
+    }
+
+    public List<Pet> getAllPets() {
+        return petStorage.getAllPets();
+    }
+
+    public Species getSpecies(String speciesId) {
+        return speciesData.getById(speciesId).orElse(null);
+    }
+
+    public void deletePet(String petId) { petStorage.deletePet(petId); }
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
 }

@@ -39,6 +39,11 @@ public class Player {
      * ID вида питомца, сидящего в яйце, null если инкубатор пуст
      */
     private String incubatingSpeciesId;
+<<<<<<< HEAD
+=======
+
+    private int coins = 0;
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
 
     /**
      * Создаёт нового игрока с пустым состоянием.
@@ -211,5 +216,25 @@ public class Player {
     public boolean hasSpecies(String speciesId) {
         return petIds.stream()
                 .anyMatch(petId -> petId.startsWith(speciesId + "_"));
+    }
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public void addCoins(int amount) {
+        this.coins += amount;
+    }
+
+    public boolean spendCoins(int amount) {
+        if (this.coins >= amount) {
+            this.coins -= amount;
+            return true;
+        }
+        return false;
+    }
+
+    public void removePetId(String petId) {
+        petIds.remove(petId);
     }
 }

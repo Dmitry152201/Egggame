@@ -53,12 +53,17 @@ public class Main {
                     new IncubateCommand(incubatorService, playerService), new HatchCommand(incubatorService, playerService),
                     new PetsCommand(petService), new PetCommand(petService), new FeedCommand(petService, playerService),
                     new PatCommand(petService, gameConfig), new RenameCommand(petService),
+<<<<<<< HEAD
                     new FightCommand(petService, combatService), new ArenaCommand(petService, arenaService)
 =======
             // ОБНОВЛЕНО: Добавили config в конструктор
             CommandHandler commandHandler = new CommandHandler(
                     playerService, eggService, incubatorService, petService, speciesData, config
 >>>>>>> origin/main
+=======
+                    new FightCommand(petService, combatService, playerService), new ArenaCommand(petService, arenaService),
+                    new ShopCommand(), new BuyCommand(playerService), new SellCommand(petService, playerService)
+>>>>>>> 275856bb63791ecc2ed608f095add54cafd1381a
             );
 
             CommandHandler commandHandler = new CommandHandler(playerService, commands);
