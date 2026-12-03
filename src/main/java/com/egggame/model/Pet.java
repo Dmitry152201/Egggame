@@ -22,8 +22,6 @@ public class Pet {
     private int currentHp;
     private int attack;
     private int defense;
-
-    // НОВОЕ ПОЛЕ
     private LocalDateTime arenaEndTime;
     private int arenaHours; // Сколько часов было запрошено
 
