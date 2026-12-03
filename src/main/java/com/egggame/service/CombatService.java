@@ -2,14 +2,16 @@ package com.egggame.service;
 
 import com.egggame.model.Pet;
 import com.egggame.model.Species;
+
 import java.util.Random;
 
 public class CombatService {
     private final Random random = new Random();
     private final PetService petService;
 
-    public CombatService(PetService petService) { this.petService = petService; }
-    public record CombatResult(boolean victory, String log, int xpGained) {}
+    public CombatService(PetService petService) {
+        this.petService = petService;
+    }
 
     public CombatResult fight(Pet pet, int enemyLevel) {
         if (pet.getSatiety() == 0 && pet.getHappiness() == 0) {
@@ -134,5 +136,8 @@ public class CombatService {
             petService.savePet(pet);
             return new CombatResult(false, log.toString(), 0);
         }
+    }
+
+    public record CombatResult(boolean victory, String log, int xpGained) {
     }
 }

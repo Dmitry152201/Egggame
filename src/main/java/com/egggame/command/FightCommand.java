@@ -14,7 +14,10 @@ public class FightCommand implements Command {
         this.combatService = combatService;
     }
 
-    @Override public String getName() { return "/fight"; }
+    @Override
+    public String getName() {
+        return "/fight";
+    }
 
     @Override
     public CommandResponse execute(Player player, String[] args) {
