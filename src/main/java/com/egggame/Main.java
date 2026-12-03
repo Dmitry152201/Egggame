@@ -1,10 +1,12 @@
 package com.egggame;
 
-import com.egggame.command.*;
-import com.egggame.config.BotConfig;
-import com.egggame.config.GameConfig;
+import com.egggame.command.CommandHandler;
+import com.egggame.config.Config;
 import com.egggame.data.SpeciesData;
-import com.egggame.service.*;
+import com.egggame.service.EggService;
+import com.egggame.service.IncubatorService;
+import com.egggame.service.PetService;
+import com.egggame.service.PlayerService;
 import com.egggame.storage.PetStorage;
 import com.egggame.storage.PlayerStorage;
 import org.telegram.telegrambots.bots.DefaultBotOptions;
@@ -13,21 +15,26 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 
 import java.io.IOException;
-import java.util.List;
 
 /**
- * Главный класс приложения.
+ * Точка входа в приложение EGGGAME.
+ * Инициализирует все компоненты и запускает бота.
  */
 public class Main {
+
+    /**
+     * Запускает бота EGGGAME.
+     *
+     * @param args аргументы командной строки (не используются)
+     */
     public static void main(String[] args) {
         try {
-            BotConfig botConfig = new BotConfig();
-            GameConfig gameConfig = new GameConfig();
+            Config config = new Config();
 
             DefaultBotOptions botOptions = new DefaultBotOptions();
-            if (botConfig.isProxyEnabled()) {
-                botOptions.setProxyHost(botConfig.getProxyHost());
-                botOptions.setProxyPort(botConfig.getProxyPort());
+            if (config.isProxyEnabled()) {
+                botOptions.setProxyHost(config.getProxyHost());
+                botOptions.setProxyPort(config.getProxyPort());
                 botOptions.setProxyType(DefaultBotOptions.ProxyType.HTTP);
             }
 
@@ -36,36 +43,22 @@ public class Main {
             PetStorage petStorage = new PetStorage();
 
             PlayerService playerService = new PlayerService(playerStorage);
-            EggService eggService = new EggService(gameConfig);
-            PetService petService = new PetService(speciesData, petStorage, gameConfig);
-            IncubatorService incubatorService = new IncubatorService(gameConfig, petService);
+            EggService eggService = new EggService(config);
+            PetService petService = new PetService(speciesData, petStorage);
+            IncubatorService incubatorService = new IncubatorService(config, petService);
 
-            CombatService combatService = new CombatService(petService);
-            ArenaService arenaService = new ArenaService(petService, gameConfig);
-
-            PetBackgroundWorker backgroundWorker = new PetBackgroundWorker(petService);
-            backgroundWorker.start();
-
-            List<Command> commands = List.of(
-                    new StartCommand(playerService), new HelpCommand(), new ProfileCommand(petService),
-                    new DailyCommand(eggService, playerService), new IncubatorCommand(),
-                    new IncubateCommand(incubatorService, playerService), new HatchCommand(incubatorService, playerService),
-                    new PetsCommand(petService), new PetCommand(petService), new FeedCommand(petService, playerService),
-                    new PatCommand(petService, gameConfig), new RenameCommand(petService),
-                    new FightCommand(petService, combatService, playerService), new ArenaCommand(petService, arenaService),
-                    new ShopCommand(), new BuyCommand(playerService), new SellCommand(petService, playerService)
+            CommandHandler commandHandler = new CommandHandler(
+                    playerService, eggService, incubatorService, petService, speciesData
             );
 
-            CommandHandler commandHandler = new CommandHandler(playerService, commands);
-            Bot bot = new Bot(botOptions, botConfig, commandHandler);
+            Bot bot = new Bot(botOptions, config, commandHandler);
 
             TelegramBotsApi botsApi = new TelegramBotsApi(DefaultBotSession.class);
             botsApi.registerBot(bot);
 
-            // Убрали "(Задача 3)"
             System.out.println("✅ Бот EGGGAME успешно запущен!");
         } catch (TelegramApiException | IOException e) {
-            System.err.println("❌ Ошибка запуска: " + e.getMessage());
+            System.err.println("❌ Ошибка запуска бота: " + e.getMessage());
             e.printStackTrace();
         }
     }

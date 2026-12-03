@@ -1,34 +1,46 @@
 package com.egggame.storage;
 
 import com.egggame.model.Player;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
-import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Тесты хранилища игроков.
+ */
 class PlayerStorageTest {
+
+    private PlayerStorage playerStorage;
+
+    @BeforeEach
+    void setUp() throws IOException {
+        playerStorage = new PlayerStorage();
+    }
+
     @Test
-    void savePlayer_andGetPlayer_returnsPlayer(@TempDir Path tempDir) throws IOException {
-        PlayerStorage storage = new PlayerStorage(tempDir.resolve("players.json").toString());
+    void savePlayer_andGetPlayer_returnsPlayer() {
         Player player = new Player(123456789L, "TestPlayer");
         player.addEgg();
-        storage.savePlayer(player);
+        playerStorage.savePlayer(player);
 
-        Player loaded = storage.getPlayer(123456789L);
+        Player loaded = playerStorage.getPlayer(123456789L);
         assertNotNull(loaded);
         assertEquals(1, loaded.getEggs());
     }
 
     @Test
-    void hasPlayer_worksCorrectly(@TempDir Path tempDir) throws IOException {
-        PlayerStorage storage = new PlayerStorage(tempDir.resolve("players.json").toString());
+    void hasPlayer_existingPlayer_returnsTrue() {
         Player player = new Player(987654321L, "TestPlayer2");
-        storage.savePlayer(player);
+        playerStorage.savePlayer(player);
 
-        assertTrue(storage.hasPlayer(987654321L));
-        assertFalse(storage.hasPlayer(111111111L));
+        assertTrue(playerStorage.hasPlayer(987654321L));
+    }
+
+    @Test
+    void hasPlayer_nonExistingPlayer_returnsFalse() {
+        assertFalse(playerStorage.hasPlayer(111111111L));
     }
 }
