@@ -30,13 +30,13 @@ class PetServiceTest {
 
     @Test
     void createPet_worksCorrectly() {
-        Pet pet = petService.createPet(player, "mouse");
+        Pet pet = petService.createPet(player, "cheese_mouse");
         assertEquals(1, pet.getLevel());
     }
 
     @Test
     void updatePetStats_timePassed_reducesSatiety() {
-        Pet pet = petService.createPet(player, "mouse");
+        Pet pet = petService.createPet(player, "cheese_mouse");
         pet.setLastUpdatedAt(LocalDateTime.now().minusHours(10));
         petService.updatePetStats(pet);
         assertEquals(0, pet.getSatiety());
@@ -44,7 +44,7 @@ class PetServiceTest {
 
     @Test
     void addExperience_levelsUpPet() {
-        Pet pet = petService.createPet(player, "mouse");
+        Pet pet = petService.createPet(player, "cheese_mouse");
         String log = petService.addExperience(pet, 120);
         assertEquals(2, pet.getLevel());
         assertEquals(20, pet.getExperience());

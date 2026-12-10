@@ -10,9 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class PetTest {
     @Test
     void pet_creation_correct() {
-        // 11 параметров для Species
         Species species = new Species(
-                "mouse", "Мышь", Rarity.COMMON, "Описание", "path", List.of(),
+                "cheese_mouse", "Мышь", Rarity.COMMON, "Описание", "path", List.of(),
                 30, 5, 1, null, null
         );
         Pet pet = new Pet("mouse_1", 123456789L, species, "Имя", LocalDateTime.now(), List.of("Черта"));
@@ -28,7 +27,7 @@ class PetTest {
     @Test
     void pet_recalculateStats_increasesCorrectly() {
         Species species = new Species(
-                "mouse", "Мышь", Rarity.COMMON, "Описание", "path", List.of(),
+                "cheese_mouse", "Мышь", Rarity.COMMON, "Описание", "path", List.of(),
                 30, 5, 1, null, null
         );
         Pet pet = new Pet("mouse_1", 123456789L, species, "Имя", LocalDateTime.now(), List.of());
@@ -36,8 +35,8 @@ class PetTest {
         pet.setLevel(2);
         pet.recalculateStats(species);
 
-        assertEquals(40, pet.getMaxHp()); // 30 + 10
-        assertEquals(10, pet.getAttack()); // 5 + 5
-        assertEquals(3, pet.getDefense()); // 1 + 2
+        assertEquals(40, pet.getMaxHp());
+        assertEquals(10, pet.getAttack());
+        assertEquals(3, pet.getDefense());
     }
 }

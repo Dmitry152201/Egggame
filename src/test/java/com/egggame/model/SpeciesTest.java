@@ -11,10 +11,10 @@ class SpeciesTest {
     @Test
     void species_creation_correct() {
         Species species = new Species(
-                "mouse", "Сырный Мышонок", Rarity.COMMON, "Обожает сыр.", "pets/mouse.jpg",
+                "cheese_mouse", "Сырный Мышонок", Rarity.COMMON, "Обожает сыр.", "pets/mouse.jpg",
                 List.of("Любит сыр"), 30, 5, 1, null, null
         );
-        assertEquals("mouse", species.getId());
+        assertEquals("cheese_mouse", species.getId());
         assertEquals(30, species.getBaseHp());
         assertFalse(species.hasPassive());
     }

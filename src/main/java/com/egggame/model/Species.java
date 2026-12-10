@@ -3,7 +3,7 @@ package com.egggame.model;
 import java.util.List;
 
 /**
- * Шаблон вида питомца. Содержит базовые боевые характеристики и пассивку.
+ * Шаблон вида питомца: базовые статы, пассивка и видовая активная способность.
  */
 public class Species {
     private final String id;
@@ -13,18 +13,29 @@ public class Species {
     private final String imagePath;
     private final List<String> availableTraits;
 
-    // Боевые статы
     private final int baseHp;
     private final int baseAttack;
     private final int baseDefense;
 
-    // Пассивная способность
     private final String passiveName;
     private final String passiveDescription;
 
+    /** ID способности из каталога {@code Abilities}. */
+    private final String activeAbilityId;
+
+    /**
+     * Конструктор без видовой активной способности.
+     */
     public Species(String id, String name, Rarity rarity, String description, String imagePath,
                    List<String> availableTraits, int baseHp, int baseAttack, int baseDefense,
                    String passiveName, String passiveDescription) {
+        this(id, name, rarity, description, imagePath, availableTraits,
+                baseHp, baseAttack, baseDefense, passiveName, passiveDescription, null);
+    }
+
+    public Species(String id, String name, Rarity rarity, String description, String imagePath,
+                   List<String> availableTraits, int baseHp, int baseAttack, int baseDefense,
+                   String passiveName, String passiveDescription, String activeAbilityId) {
         this.id = id;
         this.name = name;
         this.rarity = rarity;
@@ -36,6 +47,7 @@ public class Species {
         this.baseDefense = baseDefense;
         this.passiveName = passiveName;
         this.passiveDescription = passiveDescription;
+        this.activeAbilityId = activeAbilityId;
     }
 
     public String getId() {
@@ -82,10 +94,15 @@ public class Species {
         return passiveDescription;
     }
 
-    /**
-     * Проверяет наличие пассивки
-     */
+    public String getActiveAbilityId() {
+        return activeAbilityId;
+    }
+
     public boolean hasPassive() {
         return passiveName != null && !passiveName.isEmpty();
+    }
+
+    public boolean hasActiveAbility() {
+        return activeAbilityId != null && !activeAbilityId.isEmpty();
     }
 }

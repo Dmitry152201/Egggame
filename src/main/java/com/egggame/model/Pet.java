@@ -4,13 +4,20 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Конкретный питомец игрока: характеристики, состояние и активные способности.
+ */
 public class Pet {
-    // ... (остальные поля остаются без изменений) ...
+
     private final String id;
     private final long ownerId;
     private final String speciesId;
     private final LocalDateTime obtainedAt;
     private final List<String> traits;
+
+    /** ID активных способностей: одна видовая и, возможно, одна общая. */
+    private List<String> abilityIds;
+
     private String name;
     private int level;
     private int satiety;
@@ -23,10 +30,10 @@ public class Pet {
     private int attack;
     private int defense;
     private LocalDateTime arenaEndTime;
-    private int arenaHours; // Сколько часов было запрошено
+    private int arenaHours;
 
-    public Pet(String id, long ownerId, Species species, String name, LocalDateTime obtainedAt, List<String> traits) {
-        // ... (инициализация остается прежней) ...
+    public Pet(String id, long ownerId, Species species, String name, LocalDateTime obtainedAt,
+               List<String> traits, List<String> abilityIds) {
         this.id = id;
         this.ownerId = ownerId;
         this.speciesId = species.getId();
@@ -34,6 +41,7 @@ public class Pet {
         this.level = 1;
         this.obtainedAt = obtainedAt;
         this.traits = new ArrayList<>(traits);
+        this.abilityIds = new ArrayList<>(abilityIds);
 
         this.satiety = 50;
         this.happiness = 50;
@@ -44,17 +52,24 @@ public class Pet {
         this.currentHp = this.maxHp;
     }
 
+    public Pet(String id, long ownerId, Species species, String name, LocalDateTime obtainedAt,
+               List<String> traits) {
+        this(id, ownerId, species, name, obtainedAt, traits, new ArrayList<>());
+    }
+
+    /**
+     * Пересчитывает характеристики по уровню и базовым статам вида.
+     */
     public void recalculateStats(Species species) {
-        this.maxHp = species.getBaseHp() + ((level - 1) * 10);
-        this.attack = species.getBaseAttack() + ((level - 1) * 5);
-        this.defense = species.getBaseDefense() + ((level - 1) * 2);
+        this.maxHp = species.getBaseHp() + (level - 1) * 10;
+        this.attack = species.getBaseAttack() + (level - 1) * 5;
+        this.defense = species.getBaseDefense() + (level - 1) * 2;
     }
 
     public boolean isOnArena() {
         return arenaEndTime != null && LocalDateTime.now().isBefore(arenaEndTime);
     }
 
-    // ... (все старые геттеры/сеттеры остаются) ...
     public String getId() {
         return id;
     }
@@ -105,6 +120,30 @@ public class Pet {
 
     public List<String> getTraits() {
         return traits;
+    }
+
+    /**
+     * Возвращает способности питомца.
+     * Старые сохранения могли не содержать это поле, поэтому null заменяется пустым списком.
+     */
+    public List<String> getAbilityIds() {
+        if (abilityIds == null) {
+            abilityIds = new ArrayList<>();
+        }
+        return abilityIds;
+    }
+
+    public void setAbilityIds(List<String> abilityIds) {
+        this.abilityIds = abilityIds == null ? new ArrayList<>() : new ArrayList<>(abilityIds);
+    }
+
+    public void addAbility(String abilityId) {
+        if (abilityId == null || abilityId.isEmpty()) {
+            return;
+        }
+        if (!getAbilityIds().contains(abilityId)) {
+            abilityIds.add(abilityId);
+        }
     }
 
     public LocalDateTime getLastPatAt() {
@@ -159,7 +198,6 @@ public class Pet {
         this.arenaEndTime = arenaEndTime;
     }
 
-    // Новые геттер и сеттер для часов
     public int getArenaHours() {
         return arenaHours;
     }

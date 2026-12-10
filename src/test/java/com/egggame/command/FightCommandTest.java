@@ -1,10 +1,12 @@
 package com.egggame.command;
 
+import com.egggame.battle.BattleAction;
+import com.egggame.battle.BattleService;
+import com.egggame.battle.BattleView;
 import com.egggame.config.GameConfig;
 import com.egggame.data.SpeciesData;
 import com.egggame.model.Pet;
 import com.egggame.model.Player;
-import com.egggame.service.CombatService;
 import com.egggame.service.PetService;
 import com.egggame.service.PlayerService;
 import com.egggame.storage.PetStorage;
@@ -17,12 +19,13 @@ import java.io.IOException;
 import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class FightCommandTest {
     private FightCommand fightCommand;
+    private BattleService battleService;
     private Player player;
-    private PlayerService playerService;
     private PetService petService;
 
     @BeforeEach
@@ -32,20 +35,21 @@ class FightCommandTest {
         PlayerStorage playerStorage = new PlayerStorage(tempDir.resolve("players.json").toString());
 
         petService = new PetService(new SpeciesData(), petStorage, config);
-        CombatService combatService = new CombatService(petService);
-        playerService = new PlayerService(playerStorage);
+        PlayerService playerService = new PlayerService(playerStorage);
+        battleService = new BattleService(petService, playerService, config);
 
-        // ОБНОВЛЕНО: добавлен playerService в конструктор
-        fightCommand = new FightCommand(petService, combatService, playerService);
+        fightCommand = new FightCommand(petService, battleService);
 
         player = new Player(111L, "TestUser");
-        petService.createPet(player, "mouse");
+        petService.createPet(player, "cheese_mouse");
     }
 
     @Test
-    void execute_validArgs_returnsCombatLog() {
+    void execute_validArgs_startsBattle() {
         CommandResponse response = fightCommand.execute(player, new String[]{"1", "2"});
         assertTrue(response.text().contains("вступает в бой"));
+        assertTrue(response.battleStart());
+        assertNotNull(response.keyboard());
     }
 
     @Test
@@ -56,15 +60,17 @@ class FightCommandTest {
 
     @Test
     void execute_win_addsCoinsToPlayer() {
-        // Делаем питомца очень сильным, чтобы гарантировать победу
+        // Делаем питомца очень сильным, чтобы гарантировать победу с одного удара.
         Pet pet = petService.getPlayerPets(player).get(0);
-        pet.setLevel(50); // Завышаем уровень для 100% победы
+        pet.setLevel(50);
         pet.recalculateStats(petService.getSpecies(pet.getSpeciesId()));
         petService.savePet(pet);
 
-        fightCommand.execute(player, new String[]{"1", "1"}); // Бьемся с врагом 1 уровня
+        fightCommand.execute(player, new String[]{"1", "1"});
 
-        // Проверяем, что монеты начислились (за 1 уровень врага дают 2 монеты)
+        BattleView view = battleService.act(player.getTelegramId(), BattleAction.BASIC);
+        assertTrue(view.finished());
+        assertTrue(view.victory());
         assertEquals(2, player.getCoins());
     }
 }

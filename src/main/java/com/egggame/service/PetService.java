@@ -1,5 +1,7 @@
 package com.egggame.service;
 
+import com.egggame.battle.Abilities;
+import com.egggame.battle.ActiveAbility;
 import com.egggame.config.GameConfig;
 import com.egggame.data.SpeciesData;
 import com.egggame.model.Pet;
@@ -13,6 +15,9 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
+/**
+ * Управление питомцами: вылупление, поиск, опыт и падение сытости.
+ */
 public class PetService {
     private final Random random = new Random();
     private final SpeciesData speciesData;
@@ -44,8 +49,7 @@ public class PetService {
 
     public Pet createPet(Player player, String speciesId) {
         Species species = getSpecies(speciesId);
-        List<Pet> currentPets = getPlayerPets(player);
-        String defaultName = species.getName() + " #" + (currentPets.size() + 1);
+        String defaultName = species.getName();
 
         List<String> traits = new ArrayList<>();
         List<String> availableTraits = species.getAvailableTraits();
@@ -54,7 +58,22 @@ public class PetService {
             Collections.shuffle(shuffled);
             traits.addAll(shuffled.subList(0, Math.min(2, shuffled.size())));
         }
+
+        List<String> abilities = new ArrayList<>();
+        if (species.hasActiveAbility()) {
+            abilities.add(species.getActiveAbilityId());
+        }
+        // При вылуплении питомец может получить одну общую способность.
+        if (random.nextInt(100) < 50) {
+            ActiveAbility common = Abilities.randomCommon(random);
+            if (common != null && !abilities.contains(common.id())) {
+                abilities.add(common.id());
+            }
+        }
+
         Pet pet = petStorage.createPet(player.getTelegramId(), species, defaultName, traits);
+        pet.setAbilityIds(abilities);
+        petStorage.savePet(pet);
         player.addPetId(pet.getId());
         return pet;
     }
@@ -86,13 +105,17 @@ public class PetService {
             pet.setLevel(pet.getLevel() + 1);
             Species species = getSpecies(pet.getSpeciesId());
             pet.recalculateStats(species);
-            pet.setCurrentHp(pet.getMaxHp()); // Хилим на фул при апе
+            pet.setCurrentHp(pet.getMaxHp()); // Повышение уровня полностью восстанавливает HP.
             levelUpLog.append("🎉 Уровень повышен до ").append(pet.getLevel()).append("! Характеристики увеличены.\n");
         }
         petStorage.savePet(pet);
         return levelUpLog.toString();
     }
 
+    /**
+     * Снижает сытость и счастье по прошедшему времени.
+     * В debug-режиме время считается в минутах, иначе — в часах.
+     */
     public void updatePetStats(Pet pet) {
         LocalDateTime now = LocalDateTime.now();
         long minutesPassed = Duration.between(pet.getLastUpdatedAt(), now).toMinutes();

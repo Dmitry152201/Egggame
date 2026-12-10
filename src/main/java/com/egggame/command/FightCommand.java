@@ -1,20 +1,23 @@
 package com.egggame.command;
 
+import com.egggame.battle.BattleService;
+import com.egggame.battle.BattleView;
 import com.egggame.model.Pet;
 import com.egggame.model.Player;
-import com.egggame.service.CombatService;
+import com.egggame.model.Species;
 import com.egggame.service.PetService;
-import com.egggame.service.PlayerService;
 
+/**
+ * Команда /fight. Запускает пошаговый бой: бот присылает карточку боя
+ * и кнопки действий, дальнейшие ходы обрабатываются callback-ами.
+ */
 public class FightCommand implements Command {
     private final PetService petService;
-    private final CombatService combatService;
-    private final PlayerService playerService;
+    private final BattleService battleService;
 
-    public FightCommand(PetService petService, CombatService combatService, PlayerService playerService) {
+    public FightCommand(PetService petService, BattleService battleService) {
         this.petService = petService;
-        this.combatService = combatService;
-        this.playerService = playerService;
+        this.battleService = battleService;
     }
 
     @Override
@@ -24,11 +27,14 @@ public class FightCommand implements Command {
 
     @Override
     public CommandResponse execute(Player player, String[] args) {
-        if (args.length < 2) return new CommandResponse("❌ Формат: /fight <имя/номер> <уровень_врага>", null);
+        if (args.length < 2) {
+            return new CommandResponse("❌ Формат: <имя/номер> <уровень_врага>.\nПроще выбрать бой кнопками в карточке питомца.", null);
+        }
 
         Pet pet = petService.findPet(player, args[0]);
-        if (pet == null) return new CommandResponse("❌ Питомец не найден.", null);
-        if (pet.isOnArena()) return new CommandResponse("❌ Питомец на арене и не может драться!", null);
+        if (pet == null) {
+            return new CommandResponse("❌ Питомец не найден.", null);
+        }
 
         int enemyLevel;
         try {
@@ -38,17 +44,14 @@ public class FightCommand implements Command {
             return new CommandResponse("❌ Уровень врага должен быть положительным числом.", null);
         }
 
-        petService.updatePetStats(pet);
-
-        CombatService.CombatResult result = combatService.fight(pet, enemyLevel);
-
-        if (result.victory()) {
-            player.addCoins(result.coinsGained());
-            playerService.savePlayer(player);
-            String finalLog = result.log() + "\n💰 Получено монет: " + result.coinsGained() + "\nТвой баланс: " + player.getCoins();
-            return new CommandResponse(finalLog, null, KeyboardFactory.combatActions(pet.getId()));
+        BattleService.BattleStart start = battleService.start(player, pet, enemyLevel);
+        if (!start.success()) {
+            return new CommandResponse(start.error(), null);
         }
 
-        return new CommandResponse(result.log(), null, KeyboardFactory.combatActions(pet.getId()));
+        Species species = petService.getSpecies(pet.getSpeciesId());
+        BattleView view = start.view();
+        return new CommandResponse(view.text(), species,
+                KeyboardFactory.battleActions(view), false, true);
     }
 }
