@@ -18,6 +18,8 @@ daily.cooldown.hours=24
 # Диапазон инкубации в часах (время выбирается случайно внутри)
 incubator.min.hours=6
 incubator.max.hours=12
+# Таймаут одного пошагового боя в секундах (по умолчанию 5 минут)
+battle.timeout.seconds=300
 
 # --- DEBUG-режим (демонстрация на паре) ---
 # true: яйцо вылупляется за debug.hatch.seconds секунд,
@@ -27,3 +29,5 @@ debug.hatch.seconds=5
 debug.daily.cooldown.seconds=20
 # Сколько времени на арене
 debug.arena.hour.seconds=10
+# Таймаут пошагового боя в debug-режиме (секунды)
+debug.battle.timeout.seconds=300

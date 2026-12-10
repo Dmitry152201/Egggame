@@ -5,6 +5,9 @@ import com.egggame.model.Player;
 import com.egggame.service.ArenaService;
 import com.egggame.service.PetService;
 
+/**
+ * Команда /arena: отправляет питомца на тренировку и проверяет её статус.
+ */
 public class ArenaCommand implements Command {
     private final PetService petService;
     private final ArenaService arenaService;
@@ -22,13 +25,13 @@ public class ArenaCommand implements Command {
     @Override
     public CommandResponse execute(Player player, String[] args) {
         if (args.length < 1) {
-            return new CommandResponse("🏟️ Команды арены:\n/arena send <питомец> <часы>\n/arena status <питомец>\n/arena claim <питомец>", null);
+            return new CommandResponse("🏟️ Арена доступна из карточки питомца: нажми «🏟️ Арена» и выбери время тренировки.", null);
         }
 
         String subCommand = args[0].toLowerCase();
 
         if (subCommand.equals("send")) {
-            if (args.length < 3) return new CommandResponse("❌ Формат: /arena send <имя/номер> <часы>", null);
+            if (args.length < 3) return new CommandResponse("❌ Укажи питомца и количество часов (от 1 до 24).", null);
             Pet pet = petService.findPet(player, args[1]);
             if (pet == null) return new CommandResponse("❌ Питомец не найден.", null);
 
@@ -45,7 +48,7 @@ public class ArenaCommand implements Command {
         }
 
         if (subCommand.equals("status")) {
-            if (args.length < 2) return new CommandResponse("❌ Формат: /arena status <имя/номер>", null);
+            if (args.length < 2) return new CommandResponse("❌ Укажи питомца.", null);
             Pet pet = petService.findPet(player, args[1]);
             if (pet == null) return new CommandResponse("❌ Питомец не найден.", null);
 
@@ -54,7 +57,7 @@ public class ArenaCommand implements Command {
         }
 
         if (subCommand.equals("claim")) {
-            if (args.length < 2) return new CommandResponse("❌ Формат: /arena claim <имя/номер>", null);
+            if (args.length < 2) return new CommandResponse("❌ Укажи питомца.", null);
             Pet pet = petService.findPet(player, args[1]);
             if (pet == null) return new CommandResponse("❌ Питомец не найден.", null);
 

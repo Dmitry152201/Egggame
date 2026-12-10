@@ -33,7 +33,7 @@ class FeedCommandTest {
 
         player = new Player(111L, "TestUser");
         player.addEgg();
-        petService.createPet(player, "mouse");
+        petService.createPet(player, "cheese_mouse");
     }
 
     @Test

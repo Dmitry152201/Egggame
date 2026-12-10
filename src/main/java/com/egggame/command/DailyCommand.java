@@ -4,6 +4,9 @@ import com.egggame.model.Player;
 import com.egggame.service.EggService;
 import com.egggame.service.PlayerService;
 
+/**
+ * Команда /daily: выдаёт ежедневное яйцо с учётом кулдауна.
+ */
 public class DailyCommand implements Command {
     private final EggService eggService;
     private final PlayerService playerService;

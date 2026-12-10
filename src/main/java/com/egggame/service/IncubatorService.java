@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 import java.util.Random;
 
 /**
- * Сервис инкубатора.
+ * Инкубатор: выбор случайного вида, таймер вылупления и создание питомца.
  */
 public class IncubatorService {
     private final Random random = new Random();
@@ -21,6 +21,9 @@ public class IncubatorService {
         this.petService = petService;
     }
 
+    /**
+     * Кладёт яйцо в инкубатор и назначает случайный вид будущего питомца.
+     */
     public IncubatorResult putEgg(Player player) {
         if (!player.isIncubatorEmpty()) return new IncubatorResult(false, "⚠️ Инкубатор занят.", null, null);
         if (player.getEggs() <= 0) return new IncubatorResult(false, "🥚 У тебя нет яиц.", null, null);
@@ -38,6 +41,9 @@ public class IncubatorService {
         return new IncubatorResult(true, "🥚 Яйцо помещено. Вылупится через " + timeMsg + ".", species, null);
     }
 
+    /**
+     * Забирает вылупившегося питомца и освобождает инкубатор.
+     */
     public IncubatorResult hatch(Player player) {
         if (player.isIncubatorEmpty()) return new IncubatorResult(false, "⚠️ Инкубатор пуст.", null, null);
         if (!player.isEggReady(LocalDateTime.now()))
@@ -51,7 +57,7 @@ public class IncubatorService {
     }
 
     /**
-     * Результат операции инкубатора
+     * Результат операции: успех, сообщение и созданный питомец.
      */
     public record IncubatorResult(boolean success, String message, Species species, Pet pet) {
     }

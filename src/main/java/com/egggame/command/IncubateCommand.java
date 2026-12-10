@@ -4,6 +4,8 @@ import com.egggame.model.Player;
 import com.egggame.service.IncubatorService;
 import com.egggame.service.PlayerService;
 
+import java.time.LocalDateTime;
+
 /**
  * Команда /incubate. Кладет яйцо в инкубатор.
  */
@@ -25,6 +27,8 @@ public class IncubateCommand implements Command {
     public CommandResponse execute(Player player, String[] args) {
         IncubatorService.IncubatorResult result = incubatorService.putEgg(player);
         if (result.success()) playerService.savePlayer(player);
-        return new CommandResponse(result.message(), null);
+        return new CommandResponse(result.message(), null,
+                KeyboardFactory.incubatorMenu(player.isIncubatorEmpty(),
+                        player.isEggReady(LocalDateTime.now())));
     }
 }

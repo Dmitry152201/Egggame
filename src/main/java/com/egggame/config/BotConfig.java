@@ -4,6 +4,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+/**
+ * Настройки Telegram-бота из bot.properties: токен, username и прокси.
+ */
 public class BotConfig {
     private final Properties props = new Properties();
 

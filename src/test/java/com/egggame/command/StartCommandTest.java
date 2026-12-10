@@ -27,11 +27,8 @@ class StartCommandTest {
         Player player = new Player(111L, "NewUser");
         CommandResponse response = startCommand.execute(player, new String[]{});
 
-        // Проверяем яйцо
         assertEquals(1, player.getEggs());
-        // Проверяем, что в тексте есть "ДОБРО ПОЖАЛОВАТЬ" (из нового туториала)
         assertTrue(response.text().contains("ДОБРО ПОЖАЛОВАТЬ"));
-        // Проверяем, что сообщение закрепляется
         assertTrue(response.pin());
     }
 }

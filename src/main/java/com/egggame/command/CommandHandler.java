@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Диспетчер команд.
+ * Диспетчер команд: находит команду по имени и передаёт ей управление.
  */
 public class CommandHandler {
     private final PlayerService playerService;
@@ -28,6 +28,6 @@ public class CommandHandler {
             String[] args = Arrays.copyOfRange(parts, 1, parts.length);
             return command.execute(player, args);
         }
-        return new CommandResponse("❓ Неизвестная команда. Введи /help.", null);
+        return new CommandResponse("❓ Неизвестная команда. Открой главное меню и выбери нужный раздел.", null, KeyboardFactory.mainMenu());
     }
 }

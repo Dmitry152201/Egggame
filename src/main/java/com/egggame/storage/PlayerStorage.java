@@ -17,7 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Хранилище игроков в формате JSON.
+ * Хранилище игроков в JSON-файле. Ключ — Telegram ID.
  */
 public class PlayerStorage {
     private final String storageFile;

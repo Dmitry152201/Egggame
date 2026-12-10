@@ -1,5 +1,6 @@
 package com.egggame.command;
 
+import com.egggame.battle.BattleService;
 import com.egggame.config.GameConfig;
 import com.egggame.data.SpeciesData;
 import com.egggame.service.*;
@@ -28,15 +29,14 @@ class CommandHandlerTest {
         EggService eggService = new EggService(config);
         PetService petService = new PetService(new SpeciesData(), petStorage, config);
         IncubatorService incubatorService = new IncubatorService(config, petService);
-        CombatService combatService = new CombatService(petService);
+        BattleService battleService = new BattleService(petService, playerService, config);
         ArenaService arenaService = new ArenaService(petService, config);
 
-        // Обновленный список команд (добавлены новые и обновлен FightCommand)
         List<Command> commands = List.of(
                 new StartCommand(playerService),
                 new HelpCommand(),
                 new DailyCommand(eggService, playerService),
-                new FightCommand(petService, combatService, playerService),
+                new FightCommand(petService, battleService),
                 new ArenaCommand(petService, arenaService),
                 new ShopCommand(),
                 new BuyCommand(playerService),

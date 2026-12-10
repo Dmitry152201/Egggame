@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 /**
- * Сервис выдачи яиц.
+ * Ежедневная выдача яиц и форматирование оставшегося кулдауна.
  */
 public class EggService {
     private final GameConfig config;

@@ -6,6 +6,9 @@ import com.egggame.model.Pet;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+/**
+ * Арена: тренировка питомца по реальному времени и начисление опыта.
+ */
 public class ArenaService {
     private final PetService petService;
     private final GameConfig config;
@@ -33,7 +36,7 @@ public class ArenaService {
     public ArenaResult checkStatus(Pet pet) {
         if (!pet.isOnArena()) {
             if (pet.getArenaEndTime() != null) {
-                return new ArenaResult(true, "🏟️ Тренировка окончена! Используй /arena claim, чтобы забрать награду.");
+                return new ArenaResult(true, "🏟️ Тренировка окончена! Забери награду в карточке питомца.");
             }
             return new ArenaResult(false, "🏟️ Питомец не на арене.");
         }
@@ -41,7 +44,7 @@ public class ArenaService {
         long realSecondsLeft = Duration.between(LocalDateTime.now(), pet.getArenaEndTime()).getSeconds();
         if (realSecondsLeft < 0) realSecondsLeft = 0;
 
-        // Переводим реальные секунды в игровые, чтобы пользователь видел часы и минуты
+        // Переводим реальные секунды в игровые, чтобы игрок видел часы и минуты.
         long multiplier = config.getArenaTimeMultiplierSeconds();
         long gameSecondsLeft = realSecondsLeft * (3600 / multiplier);
 

@@ -2,6 +2,10 @@ package com.egggame.command;
 
 import com.egggame.model.Player;
 
+/**
+ * Команда /help: полный справочник команд.
+ * Единственное место, где пользователю показываются слэш-команды.
+ */
 public class HelpCommand implements Command {
     @Override
     public String getName() {
@@ -10,7 +14,6 @@ public class HelpCommand implements Command {
 
     @Override
     public CommandResponse execute(Player player, String[] args) {
-        // Чистый справочник без приветствия
         return new CommandResponse(TutorialText.getHelpText(), null, null);
     }
 }

@@ -5,7 +5,8 @@ import java.io.InputStream;
 import java.util.Properties;
 
 /**
- * Игровая конфигурация.
+ * Игровые тайминги из bot.properties.
+ * В debug-режиме часть задержек заменяется короткими значениями.
  */
 public class GameConfig {
     private final Properties props = new Properties();
@@ -43,13 +44,25 @@ public class GameConfig {
     }
 
     /**
-     * Сколько РЕАЛЬНЫХ секунд длится 1 час на арене.
-     * В дебаге берем значение из конфига (по умолчанию 10 сек), в обычном режиме 3600 сек (1 час).
+     * Таймаут одного пошагового боя в секундах.
+     * По умолчанию 5 минут; в debug-режиме можно переопределить.
+     */
+    public long getBattleTimeoutSeconds() {
+        if (isDebugEnabled()) {
+            return Long.parseLong(props.getProperty("debug.battle.timeout.seconds",
+                    props.getProperty("battle.timeout.seconds", "300")));
+        }
+        return Long.parseLong(props.getProperty("battle.timeout.seconds", "300"));
+    }
+
+    /**
+     * Сколько реальных секунд длится один час арены.
+     * В debug-режиме берётся из конфига, иначе — 3600 секунд.
      */
     public long getArenaTimeMultiplierSeconds() {
         if (isDebugEnabled()) {
             return Long.parseLong(props.getProperty("debug.arena.hour.seconds", "10"));
         }
-        return 3600; // 1 час = 60 минут * 60 секунд
+        return 3600;
     }
 }

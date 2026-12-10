@@ -13,20 +13,22 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Тесты JSON-хранилища питомцев на временном файле.
+ */
 class PetStorageTest {
     private PetStorage storage;
     private SpeciesData speciesData;
 
     @BeforeEach
     void setUp(@TempDir Path tempDir) throws IOException {
-        // Используем временную папку, чтобы не засорять реальную базу
         storage = new PetStorage(tempDir.resolve("pets.json").toString());
         speciesData = new SpeciesData();
     }
 
     @Test
     void createPet_andGetPet_worksCorrectly() {
-        Species species = speciesData.getById("mouse").orElseThrow();
+        Species species = speciesData.getById("cheese_mouse").orElseThrow();
         Pet pet = storage.createPet(123L, species, "TestPet", List.of("Trait1"));
 
         String petId = pet.getId();
@@ -40,14 +42,12 @@ class PetStorageTest {
 
     @Test
     void deletePet_removesFromStorage() {
-        Species species = speciesData.getById("mouse").orElseThrow();
+        Species species = speciesData.getById("cheese_mouse").orElseThrow();
         Pet pet = storage.createPet(456L, species, "ToDelete", List.of());
         String petId = pet.getId();
 
-        // Удаляем питомца
         storage.deletePet(petId);
 
-        // Проверяем, что его больше нет ни по ID, ни у владельца
         assertNull(storage.getPet(petId));
         assertTrue(storage.getPetsByOwner(456L).isEmpty());
     }

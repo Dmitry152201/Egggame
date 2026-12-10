@@ -6,6 +6,9 @@ import com.egggame.service.PetService;
 
 import java.util.List;
 
+/**
+ * Команда /pets: список питомцев с кнопками для открытия карточек.
+ */
 public class PetsCommand implements Command {
     private final PetService petService;
 
@@ -21,7 +24,7 @@ public class PetsCommand implements Command {
     @Override
     public CommandResponse execute(Player player, String[] args) {
         List<Pet> pets = petService.getPlayerPets(player);
-        if (pets.isEmpty()) return new CommandResponse("🐾 Коллекция пуста. Используй /incubate.", null, null);
+        if (pets.isEmpty()) return new CommandResponse("🐾 Коллекция пуста. Загляни в «Инкубатор», чтобы вылупить первого питомца.", null, null);
 
         StringBuilder sb = new StringBuilder("🐾 Твои питомцы (нажми номер, чтобы открыть):\n\n");
         for (int i = 0; i < pets.size(); i++) {

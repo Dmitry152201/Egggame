@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * Хранилище питомцев в формате JSON.
+ * Хранилище питомцев в JSON-файле. Ключ — id питомца.
  */
 public class PetStorage {
     private final String storageFile;

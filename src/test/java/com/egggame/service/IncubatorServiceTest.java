@@ -42,7 +42,6 @@ class IncubatorServiceTest {
         player.addEgg();
         incubatorService.putEgg(player);
 
-        // Принудительно ставим время вылупления в будущее
         player.setHatchReadyAt(java.time.LocalDateTime.now().plusHours(1));
 
         IncubatorService.IncubatorResult result = incubatorService.hatch(player);
@@ -56,7 +55,6 @@ class IncubatorServiceTest {
         player.addEgg();
         incubatorService.putEgg(player);
 
-        // Принудительно делаем так, чтобы время уже прошло
         player.setHatchReadyAt(java.time.LocalDateTime.now().minusSeconds(1));
 
         IncubatorService.IncubatorResult result = incubatorService.hatch(player);

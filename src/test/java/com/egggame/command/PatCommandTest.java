@@ -28,7 +28,7 @@ class PatCommandTest {
         patCommand = new PatCommand(petService, config);
 
         player = new Player(111L, "TestUser");
-        pet = petService.createPet(player, "mouse");
+        pet = petService.createPet(player, "cheese_mouse");
     }
 
     @Test

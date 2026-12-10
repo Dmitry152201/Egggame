@@ -57,9 +57,9 @@ class PlayerTest {
 
     @Test
     void player_hasSpecies_returnsTrueIfOwned() {
-        player.addPetId("mouse_1");
-        assertTrue(player.hasSpecies("mouse"));
-        assertFalse(player.hasSpecies("dog_bird"));
+        player.addPetId("cheese_mouse_1");
+        assertTrue(player.hasSpecies("cheese_mouse"));
+        assertFalse(player.hasSpecies("wasp_bartender"));
     }
 
     @Test
@@ -74,12 +74,10 @@ class PlayerTest {
     void player_spendCoins_successAndFail() {
         player.addCoins(50);
 
-        // Успешная трата
         assertTrue(player.spendCoins(30));
         assertEquals(20, player.getCoins());
 
-        // Неудачная трата (не хватает денег)
         assertFalse(player.spendCoins(50));
-        assertEquals(20, player.getCoins()); // Баланс не изменился
+        assertEquals(20, player.getCoins());
     }
 }

@@ -3,6 +3,9 @@ package com.egggame.command;
 import com.egggame.model.Player;
 import com.egggame.service.PlayerService;
 
+/**
+ * Команда /start: приветствие, первое яйцо и вход в главное меню.
+ */
 public class StartCommand implements Command {
     private final PlayerService playerService;
 
@@ -20,12 +23,13 @@ public class StartCommand implements Command {
         if (player.getEggs() == 0 && player.getLastDailyAt() == null) {
             player.addEgg();
             playerService.savePlayer(player);
-            // Приветствие с флагом закрепления (true)
-            return new CommandResponse(TutorialText.getWelcomeText(), null, null, true);
+            return new CommandResponse(TutorialText.getWelcomeText(), null,
+                    KeyboardFactory.mainMenu(), true);
         }
 
         return new CommandResponse("👋 С возвращением в EGGGAME!\n\n" +
-                "Не забывай забирать ежедневное яйцо через /daily и проверять своих питомцев в /pets.\n" +
-                "Если забыл команды, пиши /help.", null, null);
+                "Загляни в «Дейли» за ежедневным яйцом и проверь своих питомцев в разделе «Питомцы».\n" +
+                "Все разделы открываются кнопками в меню ниже.", null,
+                KeyboardFactory.mainMenu());
     }
 }

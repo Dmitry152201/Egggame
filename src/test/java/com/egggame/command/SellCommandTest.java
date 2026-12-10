@@ -37,33 +37,25 @@ class SellCommandTest {
         sellCommand = new SellCommand(petService, playerService);
 
         player = new Player(111L, "TestUser");
-        // Создаем обычного питомца 1-го уровня (базовая цена редкости COMMON = 10)
-        pet = petService.createPet(player, "mouse");
+        pet = petService.createPet(player, "cheese_mouse");
     }
 
     @Test
     void execute_sellPet_successAndGivesCoins() {
         CommandResponse response = sellCommand.execute(player, new String[]{pet.getId()});
 
-        // Проверяем, что начислились монеты (10 за COMMON + 0 за уровень)
         assertEquals(10, player.getCoins());
-
-        // Проверяем, что питомца больше нет в коллекции игрока
         assertTrue(player.getPetIds().isEmpty());
-
-        // Проверяем текст ответа
         assertTrue(response.text().contains("Ты продал"));
     }
 
     @Test
     void execute_sellPetOnArena_fails() {
-        // Отправляем питомца на арену (ставим время окончания в будущее)
         pet.setArenaEndTime(LocalDateTime.now().plusHours(1));
         petService.savePet(pet);
 
         CommandResponse response = sellCommand.execute(player, new String[]{pet.getId()});
 
-        // Проверяем, что продажа не прошла и монеты не начислились
         assertEquals(0, player.getCoins());
         assertTrue(response.text().contains("на арене"));
     }

@@ -6,6 +6,9 @@ import com.egggame.model.Species;
 import com.egggame.service.PetService;
 import com.egggame.service.PlayerService;
 
+/**
+ * Команда /sell: продаёт питомца за монеты.
+ */
 public class SellCommand implements Command {
     private final PetService petService;
     private final PlayerService playerService;
@@ -22,7 +25,7 @@ public class SellCommand implements Command {
 
     @Override
     public CommandResponse execute(Player player, String[] args) {
-        if (args.length < 1) return new CommandResponse("❌ Укажи номер или имя питомца. Формат: /sell <номер/имя>", null);
+        if (args.length < 1) return new CommandResponse("❌ Укажи номер или имя питомца.\nПроще нажать «💸 Продать» в карточке питомца.", null);
 
         Pet pet = petService.findPet(player, args[0]);
         if (pet == null) return new CommandResponse("❌ Питомец не найден.", null);
@@ -30,14 +33,12 @@ public class SellCommand implements Command {
 
         Species species = petService.getSpecies(pet.getSpeciesId());
 
-        // Цена: базовая цена редкости + 5 монет за каждый уровень выше первого
+        // Цена: базовая цена редкости + 5 монет за каждый уровень выше первого.
         int price = species.getRarity().getBaseSellPrice() + (pet.getLevel() - 1) * 5;
 
-        // Удаляем питомца из хранилища и из списка игрока
         petService.deletePet(pet.getId());
         player.removePetId(pet.getId());
 
-        // Начисляем монеты и сохраняем игрока
         player.addCoins(price);
         playerService.savePlayer(player);
 

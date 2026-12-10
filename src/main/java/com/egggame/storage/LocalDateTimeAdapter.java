@@ -9,23 +9,13 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Адаптер Gson для сериализации/десериализации LocalDateTime.
- * Решает проблему модульной системы Java 9+, которая блокирует рефлексию к java.time.
+ * Адаптер Gson для LocalDateTime: даты хранятся строками ISO-8601.
+ * Нужен потому, что модульная система Java 9+ блокирует рефлексию к java.time.
  */
 public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
 
-    /**
-     * Формат ISO-8601 для хранения дат в JSON
-     */
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
 
-    /**
-     * Записывает LocalDateTime в JSON как строку.
-     *
-     * @param out   поток записи
-     * @param value дата для записи (может быть null)
-     * @throws IOException если произошла ошибка ввода-вывода
-     */
     @Override
     public void write(JsonWriter out, LocalDateTime value) throws IOException {
         if (value == null) {
@@ -35,13 +25,6 @@ public class LocalDateTimeAdapter extends TypeAdapter<LocalDateTime> {
         }
     }
 
-    /**
-     * Читает LocalDateTime из JSON-строки.
-     *
-     * @param in поток чтения
-     * @return десериализованная дата или null
-     * @throws IOException если произошла ошибка ввода-вывода
-     */
     @Override
     public LocalDateTime read(JsonReader in) throws IOException {
         if (in.peek() == com.google.gson.stream.JsonToken.NULL) {

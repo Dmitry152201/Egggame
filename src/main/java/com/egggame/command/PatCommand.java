@@ -8,6 +8,9 @@ import com.egggame.service.PetService;
 import java.time.Duration;
 import java.time.LocalDateTime;
 
+/**
+ * Команда /pat: гладит питомца и повышает счастье с учётом кулдауна.
+ */
 public class PatCommand implements Command {
     private final PetService petService;
     private final GameConfig config;
@@ -28,7 +31,6 @@ public class PatCommand implements Command {
         Pet pet = petService.findPet(player, args[0]);
         if (pet == null) return new CommandResponse("❌ Не найден.", null);
 
-        // Проверка на арену
         if (pet.isOnArena()) {
             return new CommandResponse("❌ " + pet.getName() + " сейчас на арене и не может принимать ласку. Дождись его возвращения!", null);
         }

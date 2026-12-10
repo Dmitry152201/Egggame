@@ -1,10 +1,15 @@
 package com.egggame.command;
 
+import com.egggame.battle.Abilities;
+import com.egggame.battle.ActiveAbility;
 import com.egggame.model.Pet;
 import com.egggame.model.Player;
 import com.egggame.model.Species;
 import com.egggame.service.PetService;
 
+/**
+ * Команда /pet: показывает подробную карточку одного питомца.
+ */
 public class PetCommand implements Command {
     private final PetService petService;
 
@@ -36,24 +41,37 @@ public class PetCommand implements Command {
         sb.append("📊 Уровень: ").append(pet.getLevel()).append(", Опыт: ").append(pet.getExperience()).append("/100\n");
         sb.append("❤️ HP: ").append(pet.getCurrentHp()).append("/").append(pet.getMaxHp()).append("\n");
 
-        // Если голоден, визуально показываем штраф
+        // При нулевой сытости в бою действует штраф −30%, поэтому предупреждаем игрока в карточке.
         if (pet.getSatiety() == 0) {
             sb.append("⚔️ Атака: ").append(pet.getAttack()).append(" (-30%) | 🛡️ Защита: ").append(pet.getDefense()).append(" (-30%)\n");
-            sb.append("⚠️ *Питомец голоден! Характеристики снижены.*\n\n");
+            sb.append("⚠️ Питомец голоден! Характеристики снижены.\n\n");
         } else {
             sb.append("⚔️ Атака: ").append(pet.getAttack()).append(" | 🛡️ Защита: ").append(pet.getDefense()).append("\n\n");
         }
 
         if (species.hasPassive()) {
-            sb.append("✨ Пассивка: ").append(species.getPassiveName()).append(" (").append(species.getPassiveDescription()).append(")\n\n");
+            sb.append("✨ Пассивка: ").append(species.getPassiveName())
+                    .append(" — ").append(species.getPassiveDescription()).append("\n\n");
+        }
+
+        if (!pet.getAbilityIds().isEmpty()) {
+            sb.append("🌟 Активные способности:\n");
+            for (String abilityId : pet.getAbilityIds()) {
+                ActiveAbility ability = Abilities.get(abilityId);
+                if (ability != null) {
+                    sb.append("• ").append(ability.name()).append(" — ")
+                            .append(ability.description()).append("\n");
+                }
+            }
+            sb.append("\n");
         }
 
         sb.append("🍖 Сытость: ").append(pet.getSatiety()).append("/100\n");
         sb.append("😊 Счастье: ").append(pet.getHappiness()).append("/100\n\n");
 
-        // Предупреждение об отказе от боя
+        // Голодный и несчастный питомец отказывается вступать в бой.
         if (pet.getSatiety() == 0 && pet.getHappiness() == 0) {
-            sb.append("🚫 *Питомец в депрессии и отказывается драться!*\n\n");
+            sb.append("🚫 Питомец в депрессии и отказывается драться!\n\n");
         }
 
         if (pet.isOnArena()) {

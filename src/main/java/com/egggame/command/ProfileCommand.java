@@ -37,6 +37,7 @@ public class ProfileCommand implements Command {
                 "\n💰 Монет: " + player.getCoins() +
                 "\n🥚 Яиц: " + player.getEggs() +
                 "\n🐾 Питомцев: " + pets.size() +
-                "\n😊 Среднее счастье: " + avgHappy + "/100", null);
+                "\n😊 Среднее счастье: " + avgHappy + "/100", null,
+                KeyboardFactory.backToMenu());
     }
 }

@@ -28,7 +28,7 @@ class ArenaCommandTest {
         arenaCommand = new ArenaCommand(petService, arenaService);
 
         player = new Player(111L, "TestUser");
-        petService.createPet(player, "mouse");
+        petService.createPet(player, "cheese_mouse");
     }
 
     @Test

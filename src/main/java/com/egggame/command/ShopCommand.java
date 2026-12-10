@@ -2,6 +2,9 @@ package com.egggame.command;
 
 import com.egggame.model.Player;
 
+/**
+ * Команда /shop: витрина магазина.
+ */
 public class ShopCommand implements Command {
     @Override
     public String getName() {

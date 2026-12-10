@@ -1,11 +1,18 @@
 package com.egggame.command;
 
+import com.egggame.battle.Abilities;
+import com.egggame.battle.ActiveAbility;
 import com.egggame.model.Pet;
 import com.egggame.model.Player;
 import com.egggame.model.Species;
 import com.egggame.service.IncubatorService;
 import com.egggame.service.PlayerService;
 
+import java.time.LocalDateTime;
+
+/**
+ * Команда /hatch: забирает вылупившегося питомца и показывает его карточку.
+ */
 public class HatchCommand implements Command {
     private final IncubatorService incubatorService;
     private final PlayerService playerService;
@@ -52,15 +59,29 @@ public class HatchCommand implements Command {
                 caption.append("✨ Пассивка: ").append(species.getPassiveName()).append(" (").append(species.getPassiveDescription()).append(")\n\n");
             }
 
+            if (!pet.getAbilityIds().isEmpty()) {
+                caption.append("🌟 Активные способности:\n");
+                for (String abilityId : pet.getAbilityIds()) {
+                    ActiveAbility ability = Abilities.get(abilityId);
+                    if (ability != null) {
+                        caption.append("• ").append(ability.name()).append(" — ")
+                                .append(ability.description()).append("\n");
+                    }
+                }
+                caption.append("\n");
+            }
+
             caption.append("🧬 Врожденные черты:\n").append(traitsStr.toString()).append("\n");
             caption.append("🍖 Сытость: ").append(pet.getSatiety()).append("/100\n");
             caption.append("😊 Счастье: ").append(pet.getHappiness()).append("/100\n\n");
-            caption.append("Он добавлен в твою коллекцию. Посмотреть всех: /pets\n");
-            caption.append("💡 Не нравится авто-имя? Используй /rename <номер/имя> <новое_имя>!");
+            caption.append("Он добавлен в твою коллекцию. Все питомцы — в разделе «Питомцы».\n");
+            caption.append("💡 Не нравится авто-имя? Нажми кнопку «✏️ Имя» под карточкой питомца!");
 
             return new CommandResponse(caption.toString(), species, KeyboardFactory.petActions(pet.getId(), false));
         }
 
-        return new CommandResponse(result.message(), null);
+        return new CommandResponse(result.message(), null,
+                KeyboardFactory.incubatorMenu(player.isIncubatorEmpty(),
+                        player.isEggReady(LocalDateTime.now())));
     }
 }

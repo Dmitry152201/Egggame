@@ -28,11 +28,10 @@ class BuyCommandTest {
 
     @Test
     void execute_buyEgg_success() {
-        player.addCoins(25); // Даем 25 монет (яйцо стоит 20)
+        player.addCoins(25);
 
         CommandResponse response = buyCommand.execute(player, new String[]{"egg"});
 
-        // Проверяем, что монеты списались и яйцо добавилось
         assertEquals(5, player.getCoins());
         assertEquals(1, player.getEggs());
         assertTrue(response.text().contains("купил яйцо"));
@@ -40,11 +39,10 @@ class BuyCommandTest {
 
     @Test
     void execute_notEnoughCoins_fails() {
-        player.addCoins(10); // Даем 10 монет (не хватает)
+        player.addCoins(10);
 
         CommandResponse response = buyCommand.execute(player, new String[]{"egg"});
 
-        // Проверяем, что ничего не изменилось
         assertEquals(10, player.getCoins());
         assertEquals(0, player.getEggs());
         assertTrue(response.text().contains("недостаточно монет"));

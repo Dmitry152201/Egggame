@@ -27,7 +27,7 @@ class ArenaServiceTest {
         petService = new PetService(new SpeciesData(), petStorage, config);
         arenaService = new ArenaService(petService, config);
         Player player = new Player(111L, "TestPlayer");
-        pet = petService.createPet(player, "mouse");
+        pet = petService.createPet(player, "cheese_mouse");
     }
 
     @Test
@@ -60,12 +60,10 @@ class ArenaServiceTest {
 
     @Test
     void checkStatus_onArena_returnsRemainingTime() {
-        // Отправляем питомца на арену на 2 часа
         arenaService.sendToArena(pet, 2);
 
         ArenaService.ArenaResult result = arenaService.checkStatus(pet);
 
-        // Проверяем, что статус успешный и в сообщении есть текст про тренировку
         assertTrue(result.success());
         assertTrue(result.message().contains("Питомец тренируется"));
     }

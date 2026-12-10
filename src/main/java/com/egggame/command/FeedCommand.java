@@ -5,6 +5,9 @@ import com.egggame.model.Player;
 import com.egggame.service.PetService;
 import com.egggame.service.PlayerService;
 
+/**
+ * Команда /feed: кормит питомца за одно яйцо.
+ */
 public class FeedCommand implements Command {
     private final PetService petService;
     private final PlayerService playerService;
@@ -25,12 +28,11 @@ public class FeedCommand implements Command {
         Pet pet = petService.findPet(player, args[0]);
         if (pet == null) return new CommandResponse("❌ Не найден.", null);
 
-        // Проверка на арену
         if (pet.isOnArena()) {
             return new CommandResponse("❌ " + pet.getName() + " сейчас на арене и не может есть! Дождись его возвращения.", null);
         }
 
-        if (player.getEggs() <= 0) return new CommandResponse("❌ Нет яиц. Используй /daily.", null);
+        if (player.getEggs() <= 0) return new CommandResponse("❌ Нет яиц. Забери ежедневное яйцо в разделе «Дейли».", null);
 
         petService.updatePetStats(pet);
         int oldSatiety = pet.getSatiety();

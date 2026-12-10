@@ -3,6 +3,9 @@ package com.egggame.command;
 import com.egggame.model.Player;
 import com.egggame.service.PlayerService;
 
+/**
+ * Команда /buy: покупка яйца за монеты.
+ */
 public class BuyCommand implements Command {
     private final PlayerService playerService;
 
@@ -18,7 +21,7 @@ public class BuyCommand implements Command {
     @Override
     public CommandResponse execute(Player player, String[] args) {
         if (args.length < 1 || !args[0].equalsIgnoreCase("egg")) {
-            return new CommandResponse("❌ Что купить? Доступно: /buy egg", null);
+            return new CommandResponse("❌ Что купить? Доступно только яйцо — нажми кнопку покупки в магазине.", null);
         }
 
         int price = 20;

@@ -15,13 +15,13 @@ class CommandResponseTest {
     void hasPhoto_nullSpecies_returnsFalse() {
         CommandResponse response = new CommandResponse("Текст", null);
         assertFalse(response.hasPhoto());
-        assertFalse(response.pin()); // Проверяем, что по умолчанию не закрепляется
+        assertFalse(response.pin());
     }
 
     @Test
     void hasPhoto_withSpecies_returnsTrue() {
         Species species = new Species(
-                "mouse", "Мышь", Rarity.COMMON, "Описание", "path", List.of(),
+                "cheese_mouse", "Мышь", Rarity.COMMON, "Описание", "path", List.of(),
                 30, 5, 1, null, null
         );
         CommandResponse response = new CommandResponse("Текст", species);
@@ -30,7 +30,6 @@ class CommandResponseTest {
 
     @Test
     void pin_true_returnsTrue() {
-        // Создаем ответ с закреплением
         CommandResponse response = new CommandResponse("Текст", null, null, true);
         assertTrue(response.pin());
     }
